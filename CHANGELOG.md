@@ -5,6 +5,8 @@
 
 ## main (unreleased)
 
+- [#177](https://github.com/clojure-emacs/clojure-ts-mode/pull/177): Fix `clojure-ts-project-root-path` signaling an error outside of a project, and returning the root that another `project.el` lookup of the same directory had cached: the repository instead of the build file's directory, or (Emacs 31+) none at all. It no longer leaves the build file's directory as the root for those other lookups either.
+
 ## 0.7.0 (2026-11-07)
 
 - [#133](https://github.com/clojure-emacs/clojure-ts-mode/pull/133): Fix indentation of namespaced maps in `fixed` indentation style.
