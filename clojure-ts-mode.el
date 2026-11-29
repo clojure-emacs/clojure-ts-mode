@@ -3472,9 +3472,29 @@ of a project.
 NOTE: this function uses `project.el' internally, so if Clojure source
 is located in a non-Clojure project, but still under version control,
 the root of the project will be returned."
-  (let ((default-directory (or dir-name default-directory))
-        (project-vc-extra-root-markers clojure-ts-build-tool-files))
-    (expand-file-name (project-root (project-current)))))
+  (let* ((dir (or dir-name default-directory))
+         ;; The build files are searched for directly, not by binding
+         ;; `project-vc-extra-root-markers' around `project-current':
+         ;; `project-try-vc' caches its result per directory whatever
+         ;; the markers are, so a lookup made by anything else (Eglot,
+         ;; the mode line) would hide the build file from this one, and
+         ;; this one would leave a build file's root in the cache for
+         ;; them.
+         (build-root (locate-dominating-file
+                      dir
+                      (lambda (d)
+                        (seq-some (lambda (file)
+                                    (file-exists-p (expand-file-name file d)))
+                                  clojure-ts-build-tool-files))))
+         (project (project-current nil dir))
+         (project-dir (and project (project-root project)))
+         ;; The nearer of the two, as one search for both kinds of
+         ;; marker would find.
+         (root (if (and build-root project-dir
+                        (not (file-in-directory-p build-root project-dir)))
+                   project-dir
+                 (or build-root project-dir))))
+    (and root (expand-file-name root))))
 
 (defcustom clojure-ts-project-root-function #'clojure-ts-project-root-path
   "Function to locate Clojure project root directory."

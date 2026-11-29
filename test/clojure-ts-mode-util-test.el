@@ -47,7 +47,44 @@
           (write-region "{}" nil bb-edn)
           (make-directory bb-edn-src)
           (expect (expand-file-name (clojure-ts-project-dir bb-edn-src))
-                  :to-equal (file-name-as-directory temp-dir))))))
+                  :to-equal (file-name-as-directory temp-dir)))))
+
+    (it "returns nil outside of a project"
+      (with-temp-dir temp-dir
+        (expect (clojure-ts-project-root-path temp-dir) :to-be nil)))
+
+    ;; `project-try-vc' caches what it finds per directory: only a
+    ;; project before Emacs 31, the lack of one as well since.
+    (it "finds the build file after another project lookup found nothing"
+      (with-temp-dir temp-dir
+        (let ((src (expand-file-name "src/" temp-dir)))
+          (write-region "{}" nil (expand-file-name "bb.edn" temp-dir))
+          (make-directory src)
+          (expect (project-current nil src) :to-be nil)
+          (expect (clojure-ts-project-root-path src)
+                  :to-equal (file-name-as-directory temp-dir)))))
+
+    (it "finds the build file inside a repository, whose root other lookups keep"
+      (with-temp-dir temp-dir
+        (let* ((repo (file-name-as-directory temp-dir))
+               (clj (expand-file-name "clj/" repo))
+               (src (expand-file-name "src/" clj)))
+          ;; An empty .git directory is enough for `project-try-vc'.
+          (make-directory (expand-file-name ".git" repo))
+          (make-directory src t)
+          (write-region "{}" nil (expand-file-name "deps.edn" clj))
+          (expect (project-root (project-current nil src)) :to-equal repo)
+          (expect (clojure-ts-project-root-path src) :to-equal clj)
+          (expect (project-root (project-current nil src)) :to-equal repo))))
+
+    (it "returns the repository when it is nearer than the build file"
+      (with-temp-dir temp-dir
+        (let* ((repo (expand-file-name "repo/" temp-dir))
+               (src (expand-file-name "src/" repo)))
+          (write-region "{}" nil (expand-file-name "deps.edn" temp-dir))
+          (make-directory (expand-file-name ".git" repo) t)
+          (make-directory src)
+          (expect (clojure-ts-project-root-path src) :to-equal repo)))))
 
   (describe "clojure-ts-project-relative-path"
     (it "returns the path relative to the project root"
