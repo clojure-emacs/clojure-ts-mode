@@ -73,9 +73,12 @@
           (make-directory (expand-file-name ".git" repo))
           (make-directory src t)
           (write-region "{}" nil (expand-file-name "deps.edn" clj))
-          (expect (project-root (project-current nil src)) :to-equal repo)
+          ;; `project-root' abbreviates a root under the home directory.
+          (expect (expand-file-name (project-root (project-current nil src)))
+                  :to-equal repo)
           (expect (clojure-ts-project-root-path src) :to-equal clj)
-          (expect (project-root (project-current nil src)) :to-equal repo))))
+          (expect (expand-file-name (project-root (project-current nil src)))
+                  :to-equal repo))))
 
     (it "returns the repository when it is nearer than the build file"
       (with-temp-dir temp-dir
