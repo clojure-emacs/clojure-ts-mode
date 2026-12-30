@@ -102,4 +102,16 @@ installed, and then fails to load that grammar."
         (expect (buffer-string)
                 :to-equal "(def my-map\n  {:a-key     1\n   :other-key 2})")))))
 
+(describe "auto-mode-alist"
+  ;; With `clojure-mode' installed its entries are remapped instead.
+  (unless (featurep 'clojure-mode)
+    (it "opens the source files of the Clojure dialects in their modes"
+      (dolist (entry '(("core.clj" . clojure-ts-mode)
+                       ("core.cljr" . clojure-ts-mode)
+                       ("core.cljs" . clojure-ts-clojurescript-mode)
+                       ("core.cljc" . clojure-ts-clojurec-mode)
+                       ("core.cljd" . clojure-ts-clojuredart-mode)))
+        (expect (assoc-default (car entry) auto-mode-alist #'string-match-p)
+                :to-be (cdr entry))))))
+
 ;;; clojure-ts-mode-derived-modes-test.el ends here

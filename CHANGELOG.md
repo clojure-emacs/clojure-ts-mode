@@ -5,6 +5,8 @@
 
 ## main (unreleased)
 
+- [#178](https://github.com/clojure-emacs/clojure-ts-mode/pull/178): Open ClojureCLR's `.cljr` source files in `clojure-ts-mode`.
+
 ## 0.7.0 (2026-11-07)
 
 - [#133](https://github.com/clojure-emacs/clojure-ts-mode/pull/133): Fix indentation of namespaced maps in `fixed` indentation style.

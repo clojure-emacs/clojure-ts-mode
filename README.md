@@ -182,7 +182,7 @@ installed.
 
 | Mode                              | File Extension | Description       |
 |:----------------------------------|:---------------|:------------------|
-| `clojure-ts-mode`                 | `.clj`         | Clojure           |
+| `clojure-ts-mode`                 | `.clj`, `.cljr` | Clojure, ClojureCLR |
 | `clojure-ts-clojurescript-mode`   | `.cljs`        | ClojureScript     |
 | `clojure-ts-clojurec-mode`       | `.cljc`        | ClojureC (portable Clojure) |
 | `clojure-ts-clojuredart-mode`    | `.cljd`        | ClojureDart       |
