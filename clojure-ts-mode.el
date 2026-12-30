@@ -4098,7 +4098,7 @@ Useful if you want to switch to the `clojure-mode's mode mappings."
         ;; Regular clojure/edn files
         ;; I believe dtm is for datomic queries and datoms, which are just edn.
         (add-to-list 'auto-mode-alist
-                     '("\\.\\(clj\\|dtm\\|edn\\|lpy\\)\\'" . clojure-ts-mode))
+                     '("\\.\\(clj\\|cljr\\|dtm\\|edn\\|lpy\\)\\'" . clojure-ts-mode))
         (add-to-list 'auto-mode-alist '("\\.cljs\\'" . clojure-ts-clojurescript-mode))
         (add-to-list 'auto-mode-alist '("\\.cljc\\'" . clojure-ts-clojurec-mode))
         (add-to-list 'auto-mode-alist '("\\.cljd\\'" . clojure-ts-clojuredart-mode))
